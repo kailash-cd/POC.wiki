@@ -1,9 +1,27 @@
 Circuit breakers are designed to deal with situations when request processing needs more memory than available. You can set limit by using following query
 
-PUT /_cluster/settings
-{
+Step 1 :
+First check JVM heap size in elasticsearch-7.1.0/config/jvm.options. and update 
+Here are examples of how to set the heap size via the jvm.options file:
+
+-Xms2g 
+-Xmx2g 
+Set the minimum heap size to 2g.
+Set the maximum heap size to 2g.
+
+Step 2 :
+
+list all breaker setting --
+curl -X GET "http://10.150.15.202:9200/_nodes/stats/breaker?pretty"
+curl -XGET "http://10.150.15.202:9200/_nodes/stats/jvm?pretty"
+curl -XGET 10.150.15.202:9200/_cluster/settings?pretty
+
+To update setting run following query --
+curl -XPUT 10.150.15.202:9200/_cluster/settings -H 'Content-Type: application/json' -d '{
   "persistent" : {
-    "indices.breaker.request.limit" : "45%" 
+    "indices.breaker.request.limit" : "65%",
+    "indices.breaker.fielddata.limit" : "65%",
+    "indices.breaker.total.limit":"95%"
   }
 }
 
