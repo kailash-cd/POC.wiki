@@ -1,0 +1,12 @@
+Circuit breakers are designed to deal with situations when request processing needs more memory than available. You can set limit by using following query
+
+PUT /_cluster/settings
+{
+  "persistent" : {
+    "indices.breaker.request.limit" : "45%" 
+  }
+}
+
+You can get more information on
+
+https://www.elastic.co/guide/en/elasticsearch/reference/current/circuit-breaker.html https://www.elastic.co/guide/en/elasticsearch/reference/1.4/index-modules-fielddata.html
