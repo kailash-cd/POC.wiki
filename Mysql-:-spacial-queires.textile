@@ -2,8 +2,8 @@ Data format used :
  Well-Known Text (WKT) format. 
 
 bq. coordinate represented by (X Y) is (Note there is space in between)-
-bq. X - longitude
-bq. Y - latitude
+bq.  X - longitude
+bq.  Y - latitude
 
 Well-Known Text (WKT) Format
 The Well-Known Text (WKT) representation of geometry values is designed for exchanging geometry data in ASCII form. The OpenGIS specification provides a Backus-Naur grammar that specifies the formal production rules for writing WKT values (see Section 11.5, “Spatial Data Types”).
