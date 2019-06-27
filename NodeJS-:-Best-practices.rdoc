@@ -1,0 +1,128 @@
+1. Start all projects with npm init
+2. Setup .npmrc
+.npmrc file has some useful properties that can make sure npm install always updates the package.json and enforces the version of installed dependency to be an exact match.
+
+Simply run the following lines in your terminal:
+
+$ npm config set save=true
+$ npm config set save-exact=true
+Now when you run npm install, you can be sure the dependency is saved and will be locked down to the version you installed.
+3. Add scripts to your package.json
+"scripts": {
+  "start": "node myapp.js"
+}
+
+There’s a couple of other script hooks worth knowing:
+
+"scripts": {
+  "postinstall": "bower install && grunt build",
+  "start": "node myapp.js",
+  "test": "node ./node_modules/jasmine/bin/jasmine.js"
+}
+
+4. Use environment variables
+
+console.log("Running in :"  + process.env.NODE_ENV);
+
+
+5. Use a style guide
+It’s far easier to understand code on a codebase if it’s all written in a consistent style. It also reduces the cognitive overhead of whether you should be writing with tabs or spaces. If the style is dictated (and enforced using JSHint, ESlint or JSCS) then all of sudden, the codebase becomes a lot more manageable.
+
+You don’t have to come out with your own rules either, sometimes it’s better to pick an existing set of guidelines and follow them. Here are some good examples:
+
+Airbnb - https://github.com/airbnb/javascript
+Google - https://google.github.io/styleguide/javascriptguide.xml /https://google.github.io/styleguide/jsguide.html
+jQuery - https://contribute.jquery.org/style-guide/js/
+Standard JS - http://standardjs.com/ - thanks to @szabi for pointing out this one
+Just pick one and stick with it!
+
+6. Embrace async
+
+I highly recommend running your app (during development only) with the --trace-sync-io flag. This will print a warning and stack trace whenever your application uses a synchronous API.
+
+There are plenty of great articles about how to use promises, generators and async / await. I don't need to duplicate other great work that's already available, so here’s a few links to get you started:
+
+Promises - http://www.html5rocks.com/en/tutorials/es6/promises/
+Async / Await - https://www.twilio.com/blog/2015/10/asyncawait-the-hero-javascript-deserved.html
+Generators - https://developer.mozilla.org/en/docs/Web/JavaScript/Guide/Iterators_and_Generators
+
+7. Handle errors
+
+Good exception management is important for any app, and the best way to deal with errors is to use the async structures above. For example, promises provide a .catch() handler that will propagate all errors to be dealt with, cleanly.
+
+Let’s say you have a chain of promises, and any one of which could suddenly fail, you can easily handle the error like so:
+
+doSomething()
+    .then(doNextStage)
+    .then(recordTheWorkSoFar)
+    .then(updateAnyInterestedParties)
+    .then(tidyUp)
+    .catch(errorHandler);
+In the example above, it doesn’t matter which of the earlier functions could have failed, any error will end up in the errorHandler.
+
+8. Ensure your app automatically restarts
+
+Okay, so you followed the best practice to handle errors. Unfortunately, some error from a dependency still, somehow, brought down your app 😦
+
+This is where it’s important to ensure you use a process manager to make sure the app recovers gracefully from a runtime error. The other scenario where you need it to restart is if the entire server you’re running on went down. In that situation, you want minimal downtime and for you application to restart as soon as the server is alive again!
+
+I’d recommend using KeyMetric’s PM2 http://pm2.keymetrics.io/ to manage your process. Though other options include (Nodemon)[http://nodemon.io/] (thanks @szabi) and (Forever)[https://github.com/foreverjs/forever].
+
+9. Cluster your app to improve performance and reliability
+
+By default Node.js is run in a single process. Ideally, you want one process for each CPU core so that you can distribute the work load across all the cores. This improves scalability of web apps processing HTTP requests and performance in general. In addition to this, if one worker crashes, the others are still available to handle requests.
+
+One of the other benefits of using a process manager like PM2 is that it supports clustering out of the box:
+
+http://pm2.keymetrics.io/docs/usage/cluster-mode/
+To start up multiple instances of your app for each core on a machine, you’d simply run:
+
+$ pm2 start myApp.js -i max
+One thing to bear in mind is that each process is standalone — they don’t share memory, or resources. Each process will open it’s own connections to databases, for example. Always keep that in mind as you code. A useful tool people use to share session state, for example, is Redis, this provides an in-memory datastore that can be quickly accessed by all the processes to store session related data.
+
+10. Require all your dependencies up front
+
+I’ve seen many developers write code like this:
+
+app.get("/my-service", function(request, response) {
+    var datastore = require("myDataStoreDep")(someConfig);
+
+    datastore.get(req.query.someKey)
+    // etc, ...
+});
+The problem with the code above is that when someone makes a request to /my-service, the code will now load all files required by myDataStoreDep — any of which could throw an exception. Additionally, when the configuration is passed on, there could also be an error at that point which can bring down the entire process. In addition, we don’t know how long that synchronous setup of a resource will take. At this point in the code, we essentially block all other requests from being handled!
+
+So you should always load all your dependencies upfront and configure them upfront. That way, you'll know from the startup if there is a problem, not three to four hours after your app has gone live in production!
+
+
+11. Use a logging library to increase errors visibility
+
+12. Use Helmet if you’re writing a web app
+If you’re writing a web application, there are a lot of common best practices that you should follow to secure your application:
+
+XSS Protection
+Prevent Clickingjacking using X-Frame-Options
+Enforcing all connections to be HTTPS
+Setting a Context-Security-Policy header
+Disabling the X-Powered-By header so attackers can’t narrow down their attacks to specific software
+Instead of remembering to configure all these headers, Helmet will set them all to sensible defaults for you, and allow you to tweak the ones that you need.
+
+enter image description here
+
+It’s incredibly simple to set up on an Express.js application:
+
+$ npm install helmet
+And then in your code when setting up Express add:
+
+var helmet = require('helmet');
+app.use(helmet());
+
+13. Monitor your applications
+mailing with PM2 
+
+14. Test your code
+There’s a lot of testing libraries. I personally stick with Jasmine because I’ve used it for a long time now, but Mocha, chai or any other libraries are great too. If you’re writing a web application too I’d also highly recommend Supertest to black box test your web end points.
+
+
+
+
