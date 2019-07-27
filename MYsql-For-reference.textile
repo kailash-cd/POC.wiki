@@ -44,7 +44,7 @@ A JOIN clause is used to combine rows from two or more tables, based on a relate
 
 reference : https://www.w3schools.com/sql/sql_join.asp
 
-What is Data Integrity : ACID (ACCURACY of data, CONSISTENCY of data , INTEGRITY constraints to ensure business rules on data )
+What is Data Integrity : ACCURACY of data, CONSISTENCY of data and INTEGRITY constraints to enforce business rules on data. 
 
 CONSTRAINT
  MySQL CONSTRAINT is used to define rules to allow or restrict what values can be stored in columns. The purpose of inducing constraints is to enforce the integrity of a database.
@@ -64,6 +64,25 @@ FOREIGN KEY	Referencial integrity. A FOREIGN KEY in MySQL creates a link between
 INDEX used to create and retrieve data from database very quickly.
 
 reference : https://www.w3resource.com/mysql/creating-table-advance/constraint.php
+
+Questions 👍 
+
+1. Denormalization : Denormalization is a strategy that database managers use to increase the performance of a database infrastructure. It involves adding redundant data to a normalized database to reduce certain types of problems with database queries that combine data from various tables into a single table.
+2. ER : entity - relationship
+3. Index : performance tuning method for faster retrieval of records. (clustered, non clustered and unique index)
+4. Normalization : process of organizing data to avoid duplicacy and redundancy.
+Normal Form	Description
+1NF	A relation is in 1NF if it contains an atomic value.
+2NF	A relation will be in 2NF if it is in 1NF and all non-key attributes are fully functional dependent on the primary key.
+3NF	A relation will be in 3NF if it is in 2NF and no transition dependency exists.
+4NF	A relation will be in 4NF if it is in Boyce Codd normal form and has no multi-valued dependency.
+5NF	A relation is in 5NF if it is in 4NF and not contains any join dependency and joining should be lossless.
+
+
+
+queries :
+1. get current date : select GETDATE();
+
 
 
 
