@@ -1,3 +1,5 @@
+SQL : Standard Query language, core standard for relational database.
+MSQL : software follows RDBMS concept multi-storage engine by oracle.
 These SQL commands are mainly categorized into four categories as discussed below:
 
 DDL(Data Definition Language) : DDL or Data Definition Language actually consists of the SQL commands that can be used to define the database schema. It simply deals with descriptions of the database schema and is used to create and modify the structure of database objects in database.
@@ -32,6 +34,7 @@ ROLLBACK– rollbacks a transaction in case of any error occurs.
 SAVEPOINT–sets a savepoint within a transaction.
 SET TRANSACTION–specify characteristics for the transaction.
 
+
 SQL JOINs
 A JOIN clause is used to combine rows from two or more tables, based on a related column between them.
 
@@ -40,6 +43,7 @@ A JOIN clause is used to combine rows from two or more tables, based on a relate
 3. RIGHT (OUTER) JOIN: Returns all records from the right table, and the matched records from the left table
 4. FULL (OUTER) JOIN: Returns all records when there is a match in either left or right table
 
+reference : https://www.w3schools.com/sql/sql_join.asp
 
 CONSTRAINT
  MySQL CONSTRAINT is used to define rules to allow or restrict what values can be stored in columns. The purpose of inducing constraints is to enforce the integrity of a database.
@@ -58,10 +62,7 @@ PRIMARY KEY	A PRIMARY KEY constraint for a "table" enforces the table to accept 
 FOREIGN KEY	A FOREIGN KEY in MySQL creates a link between two "tables" by one specific column of both tables. The specified column in one table must be a PRIMARY KEY and referred by the column of another table known as FOREIGN KEY.
 INDEX used to create and retrieve data from database very quickly.
 
-
-CONSTRAINT	DESCRIPTION
-
-
+reference : https://www.w3resource.com/mysql/creating-table-advance/constraint.php
 
 
 
