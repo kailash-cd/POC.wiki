@@ -34,7 +34,6 @@ ROLLBACK– rollbacks a transaction in case of any error occurs.
 SAVEPOINT–sets a savepoint within a transaction.
 SET TRANSACTION–specify characteristics for the transaction.
 
-
 SQL JOINs
 A JOIN clause is used to combine rows from two or more tables, based on a related column between them.
 
@@ -45,6 +44,8 @@ A JOIN clause is used to combine rows from two or more tables, based on a relate
 
 reference : https://www.w3schools.com/sql/sql_join.asp
 
+What is Data Integrity : ACID (ACCURACY of data, CONSISTENCY of data , INTEGRITY constraints to ensure business rules on data )
+
 CONSTRAINT
  MySQL CONSTRAINT is used to define rules to allow or restrict what values can be stored in columns. The purpose of inducing constraints is to enforce the integrity of a database.
  MySQL CONSTRAINTS are used to limit the type of data that can be inserted into a table.
@@ -52,14 +53,14 @@ CONSTRAINT
 MySQL CONSTRAINTS can be classified into two types - 
 a). column level
 NOT NULL	In MySQL NOT NULL constraint allows to specify that a column can not contain any NULL value.
-UNIQUE	The UNIQUE constraint in MySQL does not allow to insert a duplicate value in a "column". The UNIQUE constraint maintains the uniqueness of a column in a table. More than one UNIQUE column can be used in a table.
+UNIQUE	The UNIQUE constraint in MySQL does not allow to insert a duplicate value in a "column". The UNIQUE constraint maintains the uniqueness of a column in a table. More than one UNIQUE column can be used in a table. Null value allowed .
 CHECK	A CHECK constraint controls the values in the associated "column". The CHECK constraint determines whether the value is valid or not from a logical expression.
 DEFAULT	In a MySQL table, each "column" must contain a value ( including a NULL). While inserting data into a table, if no value is supplied to a column, then the column gets the value set as DEFAULT.
 MySQL CONSTRAINT is declared at the time of creating / altering  a table.
 
 b). table level.
 PRIMARY KEY	A PRIMARY KEY constraint for a "table" enforces the table to accept unique data for a specific column and this constraint creates a unique index for accessing the table faster.
-FOREIGN KEY	A FOREIGN KEY in MySQL creates a link between two "tables" by one specific column of both tables. The specified column in one table must be a PRIMARY KEY and referred by the column of another table known as FOREIGN KEY.
+FOREIGN KEY	Referencial integrity. A FOREIGN KEY in MySQL creates a link between two "tables" by one specific column of both tables. The specified column in one table must be a PRIMARY KEY and referred by the column of another table known as FOREIGN KEY.
 INDEX used to create and retrieve data from database very quickly.
 
 reference : https://www.w3resource.com/mysql/creating-table-advance/constraint.php
