@@ -47,21 +47,20 @@ reference : https://www.w3schools.com/sql/sql_join.asp
 What is Data Integrity : ACCURACY of data, CONSISTENCY of data and INTEGRITY constraints to enforce business rules on data. 
 
 CONSTRAINT
- MySQL CONSTRAINT is used to define rules to allow or restrict what values can be stored in columns. The purpose of inducing constraints is to enforce the integrity of a database.
- MySQL CONSTRAINTS are used to limit the type of data that can be inserted into a table.
+ MySQL CONSTRAINT is used to define rules to allow or restrict what values can be stored in columns. The purpose of inducing constraints is to enforce the integrity of a database. MySQL CONSTRAINTS are used to limit the type of data that can be inserted into a table.
  
 MySQL CONSTRAINTS can be classified into two types - 
 a). column level
-NOT NULL	In MySQL NOT NULL constraint allows to specify that a column can not contain any NULL value.
-UNIQUE	The UNIQUE constraint in MySQL does not allow to insert a duplicate value in a "column". The UNIQUE constraint maintains the uniqueness of a column in a table. More than one UNIQUE column can be used in a table. Null value allowed .
-CHECK	A CHECK constraint controls the values in the associated "column". The CHECK constraint determines whether the value is valid or not from a logical expression.
-DEFAULT	In a MySQL table, each "column" must contain a value ( including a NULL). While inserting data into a table, if no value is supplied to a column, then the column gets the value set as DEFAULT.
+ 1. NOT NULL	In MySQL NOT NULL constraint allows to specify that a column can not contain any NULL value.
+ 2. UNIQUE	The UNIQUE constraint in MySQL does not allow to insert a duplicate value in a "column". The UNIQUE constraint maintains the uniqueness of a column in a table. More than one UNIQUE column can be used in a table. Null value allowed .
+ 3. CHECK	A CHECK constraint controls the values in the associated "column". The CHECK constraint determines whether the value is valid or not from a logical expression.
+ 4. DEFAULT	In a MySQL table, each "column" must contain a value ( including a NULL). While inserting data into a table, if no value is supplied to a column, then the column gets the value set as DEFAULT.
 MySQL CONSTRAINT is declared at the time of creating / altering  a table.
 
 b). table level.
-PRIMARY KEY	A PRIMARY KEY constraint for a "table" enforces the table to accept unique data for a specific column and this constraint creates a unique index for accessing the table faster.
-FOREIGN KEY	Referencial integrity. A FOREIGN KEY in MySQL creates a link between two "tables" by one specific column of both tables. The specified column in one table must be a PRIMARY KEY and referred by the column of another table known as FOREIGN KEY.
-INDEX used to create and retrieve data from database very quickly.
+ 1. PRIMARY KEY	A PRIMARY KEY constraint for a "table" enforces the table to accept unique data for a specific column and this constraint creates a unique index for accessing the table faster.
+ 2. FOREIGN KEY	Referencial integrity. A FOREIGN KEY in MySQL creates a link between two "tables" by one specific column of both tables. The specified column in one table must be a PRIMARY KEY and referred by the column of another table known as FOREIGN KEY.
+ 3. INDEX used to create and retrieve data from database very quickly.
 
 reference : https://www.w3resource.com/mysql/creating-table-advance/constraint.php
 
@@ -72,12 +71,12 @@ Questions 👍
 3. Index : performance tuning method for faster retrieval of records. (clustered, non clustered and unique index)
 4. Normalization : process of organizing data to avoid duplicacy and redundancy.
 Normal Form	Description
-1NF	A relation is in 1NF if it contains an atomic value.
-2NF	A relation will be in 2NF if it is in 1NF and all non-key attributes are fully functional dependent on the primary key.
-3NF	A relation will be in 3NF if it is in 2NF and no transition dependency exists.
-4NF	A relation will be in 4NF if it is in Boyce Codd normal form and has no multi-valued dependency.
+1NF	Table has unique records only.
+2NF	1NF + Primary Key
+3NF	2NF + no transitive functional dependency (A->B and B->C thus A and C has TFD.) exists.
+4NF/ BCNF	A relation will be in 4NF if it is in Boyce Codd normal form and has no multi-valued dependency.
 5NF	A relation is in 5NF if it is in 4NF and not contains any join dependency and joining should be lossless.
-
+5. Transaction ACID properties : ATOMICITY,CONSISTENCY,ISOLATION,DURABILITY,
 
 
 queries :
