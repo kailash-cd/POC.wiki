@@ -1,0 +1,60 @@
+Change Flow --
+5.0 started enforcing that fields that share the same name across multiple types have compatible mappings.
+6.0 started preventing new indices from having more than one type and deprecated the _default_ mapping.
+7.0 deprecated APIs that accept types, introduced new typeless APIs, and removed support for the _default_ mapping.
+8.0 will remove APIs that accept types.
+
+Typeless APIs --
+
+PUT index
+{
+  "mappings": {
+    "properties": { // Note how there is no top-level key with the type name
+      "@timestamp": {
+        "type": "date"
+      }
+    }
+  }
+}
+
+
+PUT index/_doc/1 // _doc becomes the new endpoint for document index, get and delete requests
+{
+  "@timestamp": "2019-02-20"
+}
+
+POST index/_bulk
+{"index": {"_id": "2"}} // no _type in the URL or in document metadata
+{"@timestamp": "2019-03-01"}
+{"update": {"_id": "1"}}
+{"@timestamp": "2019-02-21"}
+
+GET index/_doc/2
+
+GET index/_search // unchanged, the `GET index/{type}/_search` endpoint is deprecated however
+{
+  "query": {
+    "range": {
+      "@timestamp": {
+        "gte": "2019-01-01"
+      }
+    }
+  }
+}
+
+
+
+GET index/_explain/1 // note how the type does not appear in the URL anymore, this would have been "GET index/{type}/1/_explain" in 6.x
+{
+  "query": {
+    "range": {
+      "@timestamp": {
+        "gte": "2019-01-01"
+      }
+    }
+  }
+}
+
+
+
+reference : https://www.elastic.co/blog/moving-from-types-to-typeless-apis-in-elasticsearch-7-0
