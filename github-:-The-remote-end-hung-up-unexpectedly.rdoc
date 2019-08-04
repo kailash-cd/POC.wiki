@@ -1,0 +1,5 @@
+Cause : The default file post size for Git has been exceeded.
+
+Solution : Run the following command to increase the buffer to 500MB after navigating to the repository:
+
+git config --global http.postBuffer 524288000
