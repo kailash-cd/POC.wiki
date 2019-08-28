@@ -1,0 +1,14 @@
+Objects in java business apps.
+1. data objects
+2. service objects like data manipulation objects 
+
+Why Spring ?
+1. managing objects lifecycle and dependency : application context & dep inj. Dependency Injection of service objects. automation of singleton pattern.
+2. Data access mechanism and transaction management. JDBC works at behind. 
+3. Spring MVC  web applications + REST server .
+there is more in spring eco-system.
+
+API vs services VS micro-servicecs ?
+API -> consumer facing. open for client and customers. 
+Microservice = talk to each other with REST between servers.
+
